@@ -1,0 +1,52 @@
+modules = ["nodejs-20", "vue-node-20"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+UPTIME_KUMA_PORT = "5000"
+UPTIME_KUMA_HOST = "0.0.0.0"
+UPTIME_KUMA_WS_ORIGIN_CHECK = "bypass"
+UPTIME_KUMA_DISABLE_FRAME_SAMEORIGIN = "1"
+PORT = "5000"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Uptime Kuma"
+
+[[workflows.workflow]]
+name = "Uptime Kuma"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run start"
+waitForPort = 5000
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[deployment]
+deploymentTarget = "vm"
+run = ["node", "server/server.js"]
+build = ["npm", "run", "build"]
