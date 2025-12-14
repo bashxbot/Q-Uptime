@@ -1,0 +1,15 @@
+services:
+- type: web
+  name: q-uptime
+  env: node
+  plan: free
+  buildCommand: npm ci --omit dev && npm run download-dist
+  startCommand: node server/server.js
+  healthCheckPath: /
+  envVars:
+    - key: NODE_ENV
+      value: production
+    - key: UPTIME_KUMA_PORT
+      value: 10000
+    - key: DATA_DIR
+      value: /opt/render/project/src/data
